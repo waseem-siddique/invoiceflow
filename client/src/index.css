@@ -15,9 +15,56 @@
   --color-brand-800: #1a5448;
   --color-brand-900: #17453c;
 
-  /* Dark surface used by the sidebar / auth panel */
+  /* Dark surface used by the sidebar / auth panel (constant in both themes) */
   --color-ink-800: #14211d;
   --color-ink-900: #0e1815;
+
+  /* Card/panel surface — white in light mode, overridden in .dark */
+  --color-surface: #ffffff;
+}
+
+/*
+ * Dark theme: Tailwind v4 utilities resolve to these CSS variables,
+ * so remapping them here re-themes the whole app without per-component
+ * dark: variants. Toggled by ThemeContext adding .dark to <html>.
+ */
+.dark {
+  color-scheme: dark;
+
+  --color-surface: #111a2b;
+
+  /* slate ramp flipped: light fills become dark, dark text becomes light */
+  --color-slate-50: #0b1220;
+  --color-slate-100: #1a2436;
+  --color-slate-200: #273349;
+  --color-slate-300: #3b4a63;
+  --color-slate-400: #64748b;
+  --color-slate-500: #8b9bb4;
+  --color-slate-600: #a9b7cc;
+  --color-slate-700: #c4d0e0;
+  --color-slate-800: #dde4ee;
+  --color-slate-900: #eef2f8;
+
+  /* brand tints used behind icons/banners */
+  --color-brand-50: #11241d;
+  --color-brand-100: #173029;
+  --color-brand-600: #2f9d83;
+  --color-brand-700: #4fb99e;
+
+  /* status badge + banner tints */
+  --color-blue-50: #12233c;
+  --color-blue-100: #172a45;
+  --color-blue-700: #93c5fd;
+  --color-emerald-100: #12312a;
+  --color-emerald-700: #6ee7b7;
+  --color-red-50: #2d151d;
+  --color-red-100: #3a1a24;
+  --color-red-700: #fca5a5;
+  --color-amber-50: #2b2210;
+  --color-amber-200: #4a3a1a;
+  --color-amber-300: #5c4a20;
+  --color-amber-700: #fcd34d;
+  --color-amber-800: #fde68a;
 }
 
 body {
@@ -25,7 +72,8 @@ body {
   font-feature-settings: "ss01";
 }
 
-/* Print styles: hide app chrome, show only the invoice document */
+/* Print styles: hide app chrome, show only the invoice document.
+   Also force the light palette so invoices always print on white. */
 @media print {
   .no-print {
     display: none !important;
@@ -38,5 +86,36 @@ body {
   }
   body {
     background: white !important;
+  }
+  .dark {
+    color-scheme: light;
+    --color-surface: #ffffff;
+    --color-slate-50: #f8fafc;
+    --color-slate-100: #f1f5f9;
+    --color-slate-200: #e2e8f0;
+    --color-slate-300: #cbd5e1;
+    --color-slate-400: #94a3b8;
+    --color-slate-500: #64748b;
+    --color-slate-600: #475569;
+    --color-slate-700: #334155;
+    --color-slate-800: #1e293b;
+    --color-slate-900: #0f172a;
+    --color-brand-50: #f0faf7;
+    --color-brand-100: #d9f2ea;
+    --color-brand-600: #21836d;
+    --color-brand-700: #1d6959;
+    --color-blue-50: #eff6ff;
+    --color-blue-100: #dbeafe;
+    --color-blue-700: #1d4ed8;
+    --color-emerald-100: #d1fae5;
+    --color-emerald-700: #047857;
+    --color-red-50: #fef2f2;
+    --color-red-100: #fee2e2;
+    --color-red-700: #b91c1c;
+    --color-amber-50: #fffbeb;
+    --color-amber-200: #fde68a;
+    --color-amber-300: #fcd34d;
+    --color-amber-700: #b45309;
+    --color-amber-800: #92400e;
   }
 }

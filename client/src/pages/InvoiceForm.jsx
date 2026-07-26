@@ -99,7 +99,7 @@ export default function InvoiceForm() {
         </div>
       )}
 
-      <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm space-y-5">
+      <div className="rounded-xl border border-slate-200 bg-surface p-6 shadow-sm space-y-5">
         <div className="grid grid-cols-2 gap-4">
           <div className="col-span-2">
             <label className="mb-1 block text-sm font-medium text-slate-700">Client *</label>

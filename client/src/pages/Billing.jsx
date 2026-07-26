@@ -51,7 +51,7 @@ export default function Billing() {
           return (
             <div
               key={plan.id}
-              className={`relative rounded-2xl border bg-white p-6 shadow-sm ${
+              className={`relative rounded-2xl border bg-surface p-6 shadow-sm ${
                 plan.id === 'pro' ? 'border-brand-300 ring-1 ring-brand-200' : 'border-slate-200'
               }`}
             >

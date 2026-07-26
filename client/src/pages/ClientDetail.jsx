@@ -38,7 +38,7 @@ export default function ClientDetail() {
         <ArrowLeft size={15} /> Back to clients
       </button>
 
-      <div className="flex items-start justify-between rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+      <div className="flex items-start justify-between rounded-xl border border-slate-200 bg-surface p-6 shadow-sm">
         <div>
           <h1 className="text-2xl font-bold text-slate-900">{client.name}</h1>
           <div className="mt-2 space-y-1 text-sm text-slate-600">
@@ -77,7 +77,7 @@ export default function ClientDetail() {
         <StatCard label="Outstanding" value={fmtMoney(outstanding)} accent="text-blue-600" />
       </div>
 
-      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+      <div className="overflow-hidden rounded-xl border border-slate-200 bg-surface shadow-sm">
         <div className="border-b border-slate-100 px-5 py-4">
           <h2 className="font-semibold text-slate-900">Invoice history</h2>
         </div>

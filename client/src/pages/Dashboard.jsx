@@ -19,11 +19,21 @@ import StatCard from '../components/StatCard.jsx';
 import StatusBadge from '../components/StatusBadge.jsx';
 import { fmtMoney, fmtDate } from '../utils/format.js';
 import { useAuth } from '../context/AuthContext.jsx';
+import { useTheme } from '../context/ThemeContext.jsx';
 
 const PIE_COLORS = { paid: '#2f9d83', sent: '#3b82f6', overdue: '#ef4444', draft: '#94a3b8' };
 
 export default function Dashboard() {
   const { user } = useAuth();
+  const { theme } = useTheme();
+  const dark = theme === 'dark';
+  const chartGrid = dark ? '#273349' : '#e2e8f0';
+  const tooltipStyle = {
+    backgroundColor: dark ? '#111a2b' : '#ffffff',
+    border: `1px solid ${dark ? '#273349' : '#e2e8f0'}`,
+    borderRadius: 8,
+    color: dark ? '#eef2f8' : '#0f172a',
+  };
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
 
@@ -83,7 +93,7 @@ export default function Dashboard() {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-3">
-        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-2">
+        <div className="rounded-xl border border-slate-200 bg-surface p-5 shadow-sm lg:col-span-2">
           <h2 className="mb-4 font-semibold text-slate-900">Revenue — last 6 months</h2>
           <ResponsiveContainer width="100%" height={260}>
             <AreaChart data={monthly} margin={{ top: 5, right: 10, left: 0, bottom: 0 }}>
@@ -93,29 +103,29 @@ export default function Dashboard() {
                   <stop offset="100%" stopColor="#2f9d83" stopOpacity={0} />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
+              <CartesianGrid strokeDasharray="3 3" stroke={chartGrid} vertical={false} />
               <XAxis dataKey="label" tick={{ fontSize: 12, fill: '#64748b' }} axisLine={false} tickLine={false} />
               <YAxis tick={{ fontSize: 12, fill: '#64748b' }} axisLine={false} tickLine={false} tickFormatter={(v) => `₹${(v / 1000).toFixed(0)}k`} />
-              <Tooltip formatter={(v, name) => [fmtMoney(v), name === 'revenue' ? 'Collected' : 'Invoiced']} />
+              <Tooltip contentStyle={tooltipStyle} formatter={(v, name) => [fmtMoney(v), name === 'revenue' ? 'Collected' : 'Invoiced']} />
               <Area type="monotone" dataKey="invoiced" stroke="#b6e6d7" fill="none" strokeWidth={2} />
               <Area type="monotone" dataKey="revenue" stroke="#21836d" fill="url(#rev)" strokeWidth={2.5} />
             </AreaChart>
           </ResponsiveContainer>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div className="rounded-xl border border-slate-200 bg-surface p-5 shadow-sm">
           <h2 className="mb-4 font-semibold text-slate-900">Invoice status</h2>
           {pieData.length === 0 ? (
             <p className="text-sm text-slate-400">No invoices yet.</p>
           ) : (
             <ResponsiveContainer width="100%" height={260}>
               <PieChart>
-                <Pie data={pieData} dataKey="value" nameKey="name" innerRadius={55} outerRadius={85} paddingAngle={3}>
+                <Pie data={pieData} dataKey="value" nameKey="name" innerRadius={55} outerRadius={85} paddingAngle={3} stroke={dark ? '#111a2b' : '#ffffff'}>
                   {pieData.map((entry) => (
                     <Cell key={entry.name} fill={PIE_COLORS[entry.name]} />
                   ))}
                 </Pie>
-                <Tooltip />
+                <Tooltip contentStyle={tooltipStyle} />
                 <Legend formatter={(v) => <span className="capitalize text-sm">{v}</span>} />
               </PieChart>
             </ResponsiveContainer>
@@ -123,7 +133,7 @@ export default function Dashboard() {
         </div>
       </div>
 
-      <div className="rounded-xl border border-slate-200 bg-white shadow-sm">
+      <div className="rounded-xl border border-slate-200 bg-surface shadow-sm">
         <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100">
           <h2 className="font-semibold text-slate-900">Recent invoices</h2>
           <Link to="/invoices" className="text-sm font-medium text-brand-600 hover:underline">

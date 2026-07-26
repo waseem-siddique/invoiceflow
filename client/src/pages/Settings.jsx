@@ -30,7 +30,7 @@ function ProfileSection() {
   };
 
   return (
-    <form onSubmit={save} className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+    <form onSubmit={save} className="rounded-xl border border-slate-200 bg-surface p-6 shadow-sm">
       <h2 className="mb-4 flex items-center gap-2 font-bold text-slate-900">
         <UserRound size={17} className="text-brand-600" /> Profile
       </h2>
@@ -97,7 +97,7 @@ function PasswordSection() {
   };
 
   return (
-    <form onSubmit={otpStep ? verify : save} className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+    <form onSubmit={otpStep ? verify : save} className="rounded-xl border border-slate-200 bg-surface p-6 shadow-sm">
       <h2 className="mb-4 flex items-center gap-2 font-bold text-slate-900">
         <KeyRound size={17} className="text-brand-600" /> Change password
       </h2>

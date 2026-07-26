@@ -118,9 +118,15 @@ router.patch('/:id/status', async (req, res, next) => {
   }
 });
 
-// POST /api/invoices/:id/send — email the invoice to the client
+// POST /api/invoices/:id/send — email the invoice to the client (Pro only)
 router.post('/:id/send', async (req, res, next) => {
   try {
+    if (req.user.plan !== 'pro') {
+      return res.status(403).json({
+        code: 'PRO_FEATURE',
+        message: 'Emailing invoices to clients is a Pro feature. Upgrade to unlock it.',
+      });
+    }
     const invoice = await Invoice.findOne({ _id: req.params.id, owner: req.user._id }).populate('client');
     if (!invoice) return res.status(404).json({ message: 'Invoice not found' });
 

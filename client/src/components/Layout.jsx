@@ -3,6 +3,7 @@ import { LayoutDashboard, Users, FileText, CreditCard, Settings, ShieldCheck, Lo
 import { useAuth } from '../context/AuthContext.jsx';
 import Logo from './Logo.jsx';
 import Footer from './Footer.jsx';
+import ThemeToggle from './ThemeToggle.jsx';
 
 const navItems = [
   { to: '/dashboard', label: 'Dashboard', Icon: LayoutDashboard, end: true },
@@ -64,6 +65,7 @@ export default function Layout() {
                 {user?.plan} plan{user?.role === 'admin' ? ' · admin' : ''}
               </p>
             </div>
+            <ThemeToggle variant="dark-surface" />
             <button
               onClick={() => {
                 logout();

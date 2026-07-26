@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import Logo from '../components/Logo.jsx';
 import Footer from '../components/Footer.jsx';
+import ThemeToggle from '../components/ThemeToggle.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 
 const features = [
@@ -101,7 +102,7 @@ export default function Landing() {
   const { user } = useAuth();
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-surface">
       {/* ── Hero ─────────────────────────────────────────── */}
       <div className="relative overflow-hidden bg-ink-900">
         <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-brand-600/25 blur-3xl" />
@@ -110,6 +111,7 @@ export default function Landing() {
         <header className="relative mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
           <Logo dark size={38} />
           <nav className="flex items-center gap-3">
+            <ThemeToggle variant="dark-surface" />
             {user ? (
               <Link
                 to="/dashboard"
@@ -181,7 +183,7 @@ export default function Landing() {
         </div>
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {features.map(({ Icon, title, text }) => (
-            <div key={title} className="rounded-2xl border border-slate-200 bg-white p-6 transition hover:border-brand-300 hover:shadow-md">
+            <div key={title} className="rounded-2xl border border-slate-200 bg-surface p-6 transition hover:border-brand-300 hover:shadow-md">
               <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
                 <Icon size={20} />
               </span>
@@ -198,7 +200,7 @@ export default function Landing() {
           <h2 className="text-center text-3xl font-extrabold text-slate-900">Up and running in minutes</h2>
           <div className="mt-12 grid gap-8 md:grid-cols-3">
             {steps.map((s) => (
-              <div key={s.n} className="relative rounded-2xl bg-white p-6 shadow-sm">
+              <div key={s.n} className="relative rounded-2xl bg-surface p-6 shadow-sm">
                 <span className="text-4xl font-extrabold text-brand-100">{s.n}</span>
                 <h3 className="mt-2 font-bold text-slate-900">{s.title}</h3>
                 <p className="mt-1 text-sm text-slate-500">{s.text}</p>
@@ -241,7 +243,7 @@ export default function Landing() {
               $12<span className="text-base font-medium text-slate-400">/mo</span>
             </p>
             <ul className="mt-6 space-y-3 text-sm text-slate-600">
-              {['Unlimited clients', 'Unlimited invoices', 'Dashboard analytics', 'Printable invoices', 'Priority support'].map((f) => (
+              {['Unlimited clients', 'Unlimited invoices', 'Email invoices to clients', 'Dashboard analytics', 'Printable invoices', 'Priority support'].map((f) => (
                 <li key={f} className="flex items-center gap-2">
                   <Check size={15} className="text-brand-500" /> {f}
                 </li>

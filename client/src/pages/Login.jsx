@@ -5,6 +5,7 @@ import { useAuth } from '../context/AuthContext.jsx';
 import Logo, { LogoMark } from '../components/Logo.jsx';
 import Footer from '../components/Footer.jsx';
 import OtpStep from '../components/OtpStep.jsx';
+import ThemeToggle from '../components/ThemeToggle.jsx';
 
 const highlights = [
   { Icon: FileText, text: 'Professional invoices with tax & auto-numbering' },
@@ -68,7 +69,8 @@ export default function Login() {
       </div>
 
       {/* Form panel */}
-      <div className="flex flex-1 flex-col items-center justify-center bg-slate-50 px-4 py-10">
+      <div className="relative flex flex-1 flex-col items-center justify-center bg-slate-50 px-4 py-10">
+        <ThemeToggle className="absolute right-5 top-5" />
         <div className="w-full max-w-sm">
           <div className="mb-8 lg:hidden">
             <Link to="/" title="Back to home">
@@ -128,7 +130,7 @@ export default function Login() {
           )}
 
           {import.meta.env.DEV && (
-            <div className="mt-8 rounded-xl border border-slate-200 bg-white p-4 text-xs text-slate-500">
+            <div className="mt-8 rounded-xl border border-slate-200 bg-surface p-4 text-xs text-slate-500">
               <p className="mb-1.5 flex items-center gap-2 font-bold text-slate-600">
                 <LogoMark size={16} /> Demo accounts (local dev only)
               </p>

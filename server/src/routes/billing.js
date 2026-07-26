@@ -16,7 +16,7 @@ export const PLANS = [
     id: 'pro',
     name: 'Pro',
     price: 12,
-    features: ['Unlimited clients', 'Unlimited invoices', 'Dashboard analytics', 'Printable invoices', 'Priority support'],
+    features: ['Unlimited clients', 'Unlimited invoices', 'Email invoices to clients', 'Dashboard analytics', 'Printable invoices', 'Priority support'],
   },
 ];
 

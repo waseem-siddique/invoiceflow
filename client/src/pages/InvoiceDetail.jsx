@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, Printer, Send, CheckCircle2, Pencil, Mail } from 'lucide-react';
+import { ArrowLeft, Printer, Send, CheckCircle2, Pencil, Mail, Lock } from 'lucide-react';
 import api from '../api/client.js';
 import { LogoMark } from '../components/Logo.jsx';
 import StatusBadge from '../components/StatusBadge.jsx';
@@ -33,7 +33,13 @@ export default function InvoiceDetail() {
     setInvoice({ ...invoice, ...res.data.invoice, client: invoice.client });
   };
 
+  const isPro = user?.plan === 'pro';
+
   const emailToClient = async () => {
+    if (!isPro) {
+      setNotice('PRO_FEATURE');
+      return;
+    }
     setSending(true);
     setNotice('');
     try {
@@ -41,7 +47,8 @@ export default function InvoiceDetail() {
       setInvoice({ ...invoice, ...res.data.invoice, client: invoice.client });
       setNotice(res.data.message);
     } catch (err) {
-      setNotice(err.response?.data?.message || 'Failed to send the invoice email');
+      if (err.response?.data?.code === 'PRO_FEATURE') setNotice('PRO_FEATURE');
+      else setNotice(err.response?.data?.message || 'Failed to send the invoice email');
     } finally {
       setSending(false);
     }
@@ -72,9 +79,15 @@ export default function InvoiceDetail() {
           <button
             onClick={emailToClient}
             disabled={sending}
+            title={isPro ? 'Email this invoice to the client' : 'Pro feature — upgrade to unlock'}
             className="flex items-center gap-1.5 rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
           >
-            <Mail size={15} /> {sending ? 'Sending…' : 'Email to client'}
+            {isPro ? <Mail size={15} /> : <Lock size={13} />} {sending ? 'Sending…' : 'Email to client'}
+            {!isPro && (
+              <span className="ml-0.5 rounded-full bg-white/20 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide">
+                Pro
+              </span>
+            )}
           </button>
           <button onClick={() => window.print()} className="flex items-center gap-1.5 rounded-lg bg-ink-900 px-4 py-2 text-sm font-semibold text-white hover:bg-ink-800">
             <Printer size={15} /> Print / PDF
@@ -82,11 +95,20 @@ export default function InvoiceDetail() {
         </div>
       </div>
 
-      {notice && (
+      {notice === 'PRO_FEATURE' ? (
+        <div className="no-print flex items-center justify-between rounded-xl border border-amber-200 bg-amber-50 px-5 py-4">
+          <p className="text-sm font-medium text-amber-800">
+            Emailing invoices to clients is a <span className="font-bold">Pro</span> feature.
+          </p>
+          <Link to="/billing" className="rounded-lg bg-amber-600 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-700">
+            Upgrade to Pro
+          </Link>
+        </div>
+      ) : notice ? (
         <div className="no-print rounded-lg bg-brand-50 px-4 py-3 text-sm text-brand-700">{notice}</div>
-      )}
+      ) : null}
 
-      <div className="print-area rounded-xl border border-slate-200 bg-white p-8 shadow-sm">
+      <div className="print-area rounded-xl border border-slate-200 bg-surface p-8 shadow-sm">
         <div className="flex items-start justify-between border-b border-slate-100 pb-6">
           <div>
             <div className="flex items-center gap-3">

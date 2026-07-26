@@ -70,7 +70,7 @@ export default function Invoices() {
           <button
             onClick={exportCsv}
             disabled={invoices.length === 0}
-            className="flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-50 disabled:opacity-40"
+            className="flex items-center gap-1.5 rounded-lg border border-slate-300 bg-surface px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-50 disabled:opacity-40"
           >
             <Download size={15} /> Export CSV
           </button>
@@ -89,7 +89,7 @@ export default function Invoices() {
             key={f}
             onClick={() => setFilter(f)}
             className={`rounded-full px-4 py-1.5 text-sm font-medium capitalize transition ${
-              filter === f ? 'bg-brand-600 text-white' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'
+              filter === f ? 'bg-brand-600 text-white' : 'bg-surface text-slate-600 border border-slate-200 hover:bg-slate-50'
             }`}
           >
             {f}
@@ -97,7 +97,7 @@ export default function Invoices() {
         ))}
       </div>
 
-      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+      <div className="overflow-hidden rounded-xl border border-slate-200 bg-surface shadow-sm">
         <table className="w-full text-sm">
           <thead className="bg-slate-50 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
             <tr>

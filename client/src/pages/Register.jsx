@@ -5,6 +5,7 @@ import { useAuth } from '../context/AuthContext.jsx';
 import Logo from '../components/Logo.jsx';
 import Footer from '../components/Footer.jsx';
 import OtpStep from '../components/OtpStep.jsx';
+import ThemeToggle from '../components/ThemeToggle.jsx';
 import PasswordStrength, { isPasswordValid } from '../components/PasswordStrength.jsx';
 
 const perks = [
@@ -66,7 +67,8 @@ export default function Register() {
       </div>
 
       {/* Form panel */}
-      <div className="flex flex-1 flex-col items-center justify-center bg-slate-50 px-4 py-10">
+      <div className="relative flex flex-1 flex-col items-center justify-center bg-slate-50 px-4 py-10">
+        <ThemeToggle className="absolute right-5 top-5" />
         <div className="w-full max-w-sm">
           <div className="mb-8 lg:hidden">
             <Link to="/" title="Back to home">
