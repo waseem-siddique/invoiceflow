@@ -127,14 +127,16 @@ export default function Login() {
             </>
           )}
 
-          <div className="mt-8 rounded-xl border border-slate-200 bg-white p-4 text-xs text-slate-500">
-            <p className="mb-1.5 flex items-center gap-2 font-bold text-slate-600">
-              <LogoMark size={16} /> Demo accounts
-            </p>
-            <p className="font-mono">demo@invoiceflow.dev · demo123</p>
-            <p className="font-mono">free@invoiceflow.dev · free123</p>
-            <p className="font-mono">admin@invoiceflow.dev · admin123</p>
-          </div>
+          {import.meta.env.DEV && (
+            <div className="mt-8 rounded-xl border border-slate-200 bg-white p-4 text-xs text-slate-500">
+              <p className="mb-1.5 flex items-center gap-2 font-bold text-slate-600">
+                <LogoMark size={16} /> Demo accounts (local dev only)
+              </p>
+              <p className="font-mono">demo@invoiceflow.dev · demo123</p>
+              <p className="font-mono">free@invoiceflow.dev · free123</p>
+              <p className="font-mono">admin@invoiceflow.dev · admin123</p>
+            </div>
+          )}
           <div className="lg:hidden">
             <Footer />
           </div>

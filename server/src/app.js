@@ -1,5 +1,7 @@
 import express from 'express';
 import cors from 'cors';
+import helmet from 'helmet';
+import rateLimit from 'express-rate-limit';
 import morgan from 'morgan';
 import dotenv from 'dotenv';
 import { connectDB } from './config/db.js';
@@ -19,9 +21,21 @@ for (const key of ['CLIENT_URL', 'JWT_SECRET', 'MONGO_URI', 'EMAIL_HOST', 'EMAIL
 
 const app = express();
 
+app.set('trust proxy', 1); // behind Vercel's proxy — needed for correct client IPs
+app.use(helmet());
 app.use(cors({ origin: process.env.CLIENT_URL || 'http://localhost:5173' }));
-app.use(express.json());
+app.use(express.json({ limit: '100kb' }));
 if (process.env.NODE_ENV !== 'production') app.use(morgan('dev'));
+
+// Throttle auth endpoints (login, register, OTP) against brute force
+const authLimiter = rateLimit({
+  windowMs: 10 * 60 * 1000,
+  limit: 30,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { message: 'Too many attempts. Please try again in a few minutes.' },
+});
+app.use('/api/auth', authLimiter);
 
 app.get('/api/health', (req, res) => res.json({ status: 'ok', app: 'InvoiceFlow API' }));
 

@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /$
+Allow: /login
+Allow: /register
+Disallow: /dashboard
+Disallow: /clients
+Disallow: /invoices
+Disallow: /billing
+Disallow: /settings
+Disallow: /admin
+Disallow: /api/

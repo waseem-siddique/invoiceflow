@@ -57,7 +57,7 @@ npm install
 npm run dev       # App on http://localhost:5173
 ```
 
-### Demo accounts (after seeding)
+### Demo accounts (local development only — never seeded in production)
 
 | Account | Email | Password | Notes |
 |---|---|---|---|
